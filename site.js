@@ -96,3 +96,47 @@ document.querySelectorAll('details.menu').forEach(menu => {
   box.hidden = false;
   count.hidden = false;
 })();
+
+// The games' videos (a.gvid, written by scripts/game-videos/site.mjs): play on the page, in a dialog, instead
+// of leaving for YouTube. The player is YouTube's no-cookie one and loads only when a video is opened. A phone
+// held upright gets the vertical cut when there is one (data-yt-tall). Without <dialog> the link works as it is.
+const playable = document.querySelectorAll('a.gvid[data-yt]');
+if (playable.length && 'HTMLDialogElement' in window) {
+  const box = document.createElement('dialog');
+  box.className = 'vbox';
+  const bar = document.createElement('div');
+  bar.className = 'vbox-bar';
+  const name = document.createElement('strong');
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'vbox-close';
+  close.textContent = 'Close';
+  bar.append(name, close);
+  const frame = document.createElement('div');
+  frame.className = 'vbox-frame';
+  box.append(bar, frame);
+  document.body.append(box);
+
+  close.addEventListener('click', () => box.close());
+  // A click on the backdrop (the dialog itself, outside its children) closes it too.
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
+  // Closing takes the player away, which is what stops the sound.
+  box.addEventListener('close', () => frame.replaceChildren());
+
+  playable.forEach(link => {
+    link.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const tall = link.dataset.ytTall && window.matchMedia('(max-width: 700px) and (orientation: portrait)').matches;
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${tall ? link.dataset.ytTall : link.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+      player.title = link.getAttribute('aria-label') || 'Video';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      box.classList.toggle('tall', Boolean(tall));
+      name.textContent = link.closest('.game')?.querySelector('h3')?.textContent || '';
+      frame.replaceChildren(player);
+      box.showModal();
+    });
+  });
+}

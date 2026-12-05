@@ -187,6 +187,35 @@ h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.3; font-weight: 700; lette
 .game .tile { margin-bottom: 18px; }
 .game h3 { margin-bottom: 6px; }
 .game .meta { margin-top: auto; padding-top: 14px; color: var(--muted); font-size: 13.5px; }
+.game { overflow: hidden; }
+/* each game's video: a thumbnail across the top of its card (scripts/game-videos/site.mjs writes the
+   markup). site.js plays it on the page; without scripts it is a link to the video on YouTube. */
+.gvid { position: relative; display: block; flex: none; margin: -24px -24px 20px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-2); border-bottom: 1px solid var(--hairline); }
+.gvid img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease; }
+/* Play and the length sit in the bottom corner, clear of the game's name in the picture. */
+.gplay {
+  position: absolute; left: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 50%; background: var(--red-button); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(255, 255, 255, 0.14);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+.gplay svg { width: 22px; height: 22px; margin-left: 2px; fill: #FFFFFF; }
+.gtime { position: absolute; left: 12px; bottom: 12px; padding: 3px 8px; border-radius: 7px; background: rgba(11, 15, 20, 0.86); border: 1px solid var(--line); color: var(--text); font: 600 12px/1.4 var(--body); letter-spacing: 0.04em; }
+.gplay + .gtime { left: 66px; bottom: 21px; }
+a.gvid:hover img { transform: scale(1.03); }
+a.gvid:hover .gplay { transform: scale(1.08); background: var(--red-button-hover); }
+a.gvid:focus-visible { outline-offset: -3px; border-radius: 20px 20px 0 0; }
+
+/* the player site.js opens over the page: wide on a wide screen, the vertical cut on a phone held upright */
+.vbox { width: min(1100px, calc(100vw - 32px)); max-width: none; max-height: none; padding: 0; border: 0; background: transparent; color: var(--text); overflow: visible; }
+.vbox::backdrop { background: rgba(5, 7, 10, 0.86); }
+.vbox-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
+.vbox-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vbox.tall { width: min(420px, calc(100vw - 32px), calc((100vh - 110px) * 9 / 16)); }
+.vbox.tall .vbox-frame { aspect-ratio: 9 / 16; }
+.vbox-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.vbox-bar strong { font-size: 17px; font-weight: 700; }
+.vbox-close { flex: none; padding: 8px 16px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--text); font: 600 14px/1.4 var(--body); cursor: pointer; }
+.vbox-close:hover { border-color: var(--muted); }
 
 .cards.who { grid-template-columns: repeat(3, 1fr); }
 .who .card { display: flex; gap: 18px; align-items: center; padding: 22px 24px; }
