@@ -183,6 +183,9 @@ h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.3; font-weight: 700; lette
 .tile svg { width: 28px; height: 28px; fill: var(--red-text); }
 
 .cards.games { grid-template-columns: repeat(3, 1fr); }
+/* the two promo videos under the hero (scripts/site/promo-videos.mjs): cards like the games', two across */
+.cards.promos { grid-template-columns: repeat(2, 1fr); }
+.promo h3 { font-size: 20px; }
 .game { display: flex; flex-direction: column; padding: 24px; }
 .game .tile { margin-bottom: 18px; }
 .game h3 { margin-bottom: 6px; }
@@ -357,7 +360,7 @@ ul.sources li a { max-width: 45%; overflow: hidden; color: var(--muted); text-ov
   .hero-phones .phone { width: 200px; }
   .hero-phones .front { top: 52px; }
   .phone { width: 260px; }
-  .cards.four, .cards.who, .cards.games { grid-template-columns: 1fr; }
+  .cards.four, .cards.who, .cards.games, .cards.promos { grid-template-columns: 1fr; }
   .card { padding: 24px; }
   .btn.big { width: 100%; }
   .doc { padding-top: 44px; }
