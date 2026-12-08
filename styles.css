@@ -116,6 +116,10 @@ a.soon:hover { border-color: var(--muted); }
 
 /* Google's official badge; its clear space is built into the image, so the negative margin lines its
    edge up with the text above it. */
+/* Apple's badge has no padding; Google's PNG does, so the App Store badge is drawn smaller to match */
+.store-badge { display: inline-block; line-height: 0; border-radius: 8px; }
+.store-badge img { width: auto; height: 46px; }
+.hero .store-badge img { height: 54px; }
 .play-badge { display: inline-block; margin-left: -10px; line-height: 0; border-radius: 10px; }
 .play-badge img { width: auto; height: 64px; }
 .hero .play-badge img { height: 76px; }
