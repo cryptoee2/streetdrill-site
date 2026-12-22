@@ -39,7 +39,7 @@
 <main class="doc">
   <header>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated December 5, 2026</p>
+    <p class="updated">Last updated December 21, 2026</p>
     <p class="lede">StreetDrill is a street study app that runs on your phone, with no tracking. This page explains what the app keeps on your phone, the little that leaves it (such as downloading your city, buying the unlock, or checking a sign-in for free access), how this website counts visits, and how to delete it all.</p>
   </header>
 
@@ -91,7 +91,7 @@
   <section>
     <h2 id="leaves">What leaves your phone</h2>
     <h3>Your city</h3>
-    <p>The app downloads your city's map from our server at api.streetdrill.app. If you ask for a city that isn't built yet, it sends the city's name and state to our city builder at api.streetdrill.app, which builds the city on GitHub and adds it to the list for everyone, with nothing about who asked. To limit requests to three new cities per internet connection a day, the city builder keeps a count for each IP address for two days.</p>
+    <p>The app downloads your city's map from our server at api.streetdrill.app. If you ask for a city that isn't built yet, it sends the city's name and state to our city builder at api.streetdrill.app, which builds the city on GitHub and adds it to the list for everyone, with nothing about who asked. To limit requests to six new cities per internet connection a day, the city builder keeps a count for each IP address for two days.</p>
     <h3>Signing in with Apple or Google</h3>
     <p>Apple or Google confirms your account and gives the app its id, name and email, which stay on your phone.</p>
     <p>Some accounts get StreetDrill free: beta testers, and the first people to sign in. To check yours, the app sends the sign-in's signed token, which Apple or Google issued for StreetDrill, to our server at api.streetdrill.app, together with the app's anonymous purchase ID (see <a href="#buying">Buying StreetDrill</a>). The server checks the token with Apple or Google and compares its email with our tester list. It keeps your account's id only if that account gets free access, so the same account keeps it on any phone. It doesn't keep your name or email.</p>
@@ -102,6 +102,9 @@
     <p>In <strong>Profile</strong>, under <strong>Backup and reports</strong>, <strong>Share progress report</strong> opens your phone's share sheet with a report you can read first: your name, Tester ID and role, your rating and notes for each game, sessions, accuracy and weakest streets, and the questions you flagged. It goes only where you send it, usually a text or email to us. We use it to improve StreetDrill.</p>
     <h3>Map problem reports, when you send one</h3>
     <p><strong>Report a map problem</strong> (in <strong>Profile</strong>, under <strong>Help</strong>, or the flag on a station or street on the map) sends what you pick and write, such as the station or street and the right number or address, to our server at api.streetdrill.app, which emails it to us at support@streetdrill.app. With it go your city, department and study area, your home base if it's a fire station, the date of the map data, and the app version and type of phone, so we can find the problem in the map you saw. It doesn't include your name, email or location. To keep junk out, the server counts the reports from each internet connection for two days, under a one-way code made from the IP address rather than the address itself. If the app can't reach the server, it opens the report in your mail app instead, and you send it yourself. We use reports only to fix the map.</p>
+    <h3>Help and area messages, when you send one</h3>
+    <p>When you ask for help, ask us to build your department's area, correct your station list or send us an area you drew, the app writes a message with what you picked and typed, and sends it only when you tap send. With it go your city, department, study area, your home base if it's a fire station, what the app was doing (such as a city being built, or why one couldn't be), the date of the map data, the app version, and your <strong>phone's model</strong> and iOS or Android version, so we can see what you saw. A custom home address and your location are never included. Some of these open in your own mail app, where you can read and change the message first and we see the address you send it from. The rest go to our server at api.streetdrill.app, which emails them to us at support@streetdrill.app and counts them the same way as map problem reports.</p>
+    <p>You can add an <strong>email address for a reply</strong>. It's optional. It may be filled in from your Apple or Google sign-in, and you can change it or clear it before you send. We use it only to answer you, such as to say your area is ready. Our server passes it on with the message and doesn't keep it.</p>
     <h3>Backups, when you make one</h3>
     <p><strong>Back up progress</strong> shares your progress as text, wherever you choose to send it, so you can restore it on another phone.</p>
     <h3>Emails you send us</h3>
@@ -126,9 +129,9 @@
         <tbody>
           <tr><td>Apple</td><td>Delivers StreetDrill through TestFlight and the App Store, takes payment for the in-app purchase, runs Sign in with Apple, and on iPhone turns your position into a city name when you use your location</td><td>What Apple normally receives when you install and use an app, your sign-in if you continue with Apple, and your position only for <strong>Use my location</strong></td></tr>
           <tr><td>Expo</td><td>Delivers app updates, and runs Expo Go if you test StreetDrill inside it</td><td>The technical details of each update check; your Expo account if you use Expo Go</td></tr>
-          <tr><td>Our email provider</td><td>Receives the email you send us, and the map problem reports our server sends us</td><td>Your email address and message, and the reports</td></tr>
+          <tr><td>Our email provider</td><td>Receives the email you send us, and the map problem reports, help and area messages our server sends us</td><td>Your email address and message, and the reports, with the reply address if you gave one</td></tr>
           <tr><td>Google</td><td>Delivers StreetDrill through Google Play and takes payment for the in-app purchase there, runs Sign in with Google and Google Analytics for streetdrill.app, and on Android turns your position into a city name when you use your location</td><td>Your sign-in if you continue with Google, what <a href="#website">This website</a> describes, and your position only for <strong>Use my location</strong></td></tr>
-          <tr><td>Cloudflare</td><td>Runs our server at api.streetdrill.app: the city downloads, the city builder, the free-access check, and map problem reports, which it emails to us</td><td>The name and state of a city you ask for, your sign-in token and anonymous purchase ID when you sign in, the account id it keeps for free access, the map problem reports you send, and your IP address</td></tr>
+          <tr><td>Cloudflare</td><td>Runs our server at api.streetdrill.app: the city downloads, the city builder, the free-access check, and map problem reports, help and area messages, which it emails to us</td><td>The name and state of a city you ask for, your sign-in token and anonymous purchase ID when you sign in, the account id it keeps for free access, the map problem reports, help and area messages you send, with the reply address if you gave one, and your IP address</td></tr>
           <tr><td>RevenueCat</td><td>Checks and restores the in-app purchase, and records free access</td><td>The purchase record from Apple or Google and the app's anonymous purchase ID</td></tr>
           <tr><td>GitHub</td><td>Hosts streetdrill.app (and the city downloads of early test builds), and builds cities on request</td><td>Standard server logs, such as your IP address, and the names of cities being built</td></tr>
         </tbody>
@@ -143,8 +146,8 @@
       <li>What's on your phone stays there until you reset your progress or delete the app.</li>
       <li>Progress reports and emails you send us are kept while StreetDrill is in testing, then deleted when we no longer need them. You can ask us to delete yours at any time.</li>
       <li>Website visit data is kept in Google Analytics for up to 14 months.</li>
-      <li>Map problem reports are kept until the problem is fixed, then deleted when we no longer need them.</li>
-      <li>The server's counts of city requests and map problem reports per internet connection expire after two days.</li>
+      <li>Map problem reports, help and area messages, and any reply address in them, are kept until the problem is fixed or the area is built, then deleted when we no longer need them.</li>
+      <li>The server's counts of city requests, map problem reports and messages per internet connection expire after two days.</li>
       <li>The account ids our server keeps for free access are kept while StreetDrill offers it, so the same account keeps free access, or until you delete your account in the app. Purchase records are kept by Apple, Google and RevenueCat as their own policies describe.</li>
     </ul>
   </section>
